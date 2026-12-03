@@ -1,6 +1,12 @@
 # Informe de implementación de GRIBO DEV
 
-Fecha de revisión: 3 de diciembre de 2026, America/Lima. Versión funcional: 0.1.0. Destinatarios: analista de sistemas, responsable del proyecto y persona que realizará la validación en Android.
+Fecha de revisión: 3 de diciembre de 2026, America/Lima. Versión funcional actual: 0.1.1. Destinatarios: analista de sistemas, responsable del proyecto y persona que realizará la validación en Android.
+
+## Validación posterior a la publicación
+
+El código y las guías están publicados en [zentaker/tuieditor](https://github.com/zentaker/tuieditor). La versión 0.1.1 corrige una condición de cierre detectada por CI: un evento de pestaña tardío intentaba actualizar widgets ya desmontados. Se añadió una prueba de regresión y la pantalla de inicio obtiene la versión del paquete.
+
+La [ejecución de CI del código 0.1.1](https://github.com/zentaker/tuieditor/actions/runs/47063071673) finalizó correctamente sobre Ubuntu con Python 3.10 y 3.12. En cada entorno pasaron las 17 pruebas, incluidas las de procesos POSIX, la construcción del paquete y el ciclo de instalar/reinstalar/desinstalar. Windows obtuvo 16 correctas y una omitida por requerir POSIX. Todos los scripts Bash se analizaron individualmente. Estos resultados amplían la evidencia inicial descrita abajo; no sustituyen la validación física de Termux ARM64.
 
 GRIBO DEV permite abrir un proyecto, crear y editar archivos en pestañas, guardar cambios y ejecutar comandos desde una interfaz de terminal. La primera versión funciona en pruebas automáticas de escritorio. Su aceptación como aplicación nativa para Termux ARM64 requiere completar la validación en un teléfono real.
 

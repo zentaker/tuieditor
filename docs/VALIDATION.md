@@ -1,5 +1,11 @@
 # Informe de validación — 0.1.0
 
+## Actualización de la versión 0.1.1
+
+El 3 de diciembre de 2026 se completó la publicación en `zentaker/tuieditor`. La [CI del código 0.1.1](https://github.com/zentaker/tuieditor/actions/runs/47063071673) pasó en Ubuntu con Python 3.10 y 3.12: 17 pruebas correctas en cada entorno, build, análisis individual de los cuatro scripts Bash e instalación/reinstalación/desinstalación con un prefijo aislado. En Windows: 16 correctas y una omitida por POSIX; sdist y wheel 0.1.1 construidos correctamente.
+
+Esta revisión corrige eventos tardíos al desmontar la TUI y añade una prueba de regresión. La validación Android física, tmux interactivo y SSH real sigue pendiente. Las secciones siguientes conservan la evidencia de la entrega inicial 0.1.0; la preparación de CI descrita allí ya tiene el resultado observado de esta actualización.
+
 Fecha: 2026-12-02, zona America/Lima. Este informe distingue lo ejecutado de lo pendiente; un diseño compatible no equivale a una prueba física en Android.
 
 ## Entorno observado
