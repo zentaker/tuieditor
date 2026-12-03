@@ -4,7 +4,7 @@ Fecha de revisión: 3 de diciembre de 2026, America/Lima. Versión funcional: 0.
 
 GRIBO DEV permite abrir un proyecto, crear y editar archivos en pestañas, guardar cambios y ejecutar comandos desde una interfaz de terminal. La primera versión funciona en pruebas automáticas de escritorio. Su aceptación como aplicación nativa para Termux ARM64 requiere completar la validación en un teléfono real.
 
-El código está en un repositorio Git local con licencia MIT. La publicación en `zentaker/gribo-dev` sigue pendiente de autenticación de GitHub CLI; no existe un remoto configurado en esta copia al momento de esta revisión. La licencia MIT y la intención de publicar código abierto no convierten automáticamente el repositorio privado en un proyecto de acceso público.
+El destino de distribución elegido por el propietario es `zentaker/tuieditor`, un repositorio público con licencia MIT para este código. La incorporación conserva como antecesor el commit inicial del repositorio de destino. El nombre del paquete y el comando continúan siendo `gribo-dev`.
 
 ## Objetivo y alcance entregado
 
@@ -76,7 +76,7 @@ Los servicios se comprueban con archivos y repositorios temporales: Unicode y SQ
 
 En la entrega inicial se construyeron sdist y wheel, se instaló el wheel en un entorno limpio, se verificaron dependencias, versión y diagnóstico, y se inició la TUI de ese paquete con su CSS distribuido. En esta revisión se comprobó por separado la sintaxis de `install.sh`, `update.sh`, `uninstall.sh` y `scripts/doctor.sh` con Bash de Git for Windows.
 
-La configuración de GitHub Actions incluye Ubuntu con Python 3.10/3.12, suite, build y ciclo de instalar/reinstalar/desinstalar. **No hay resultado de CI observado**, porque el repositorio todavía no se ha publicado desde esta copia. No se realizaron pruebas remotas de push, SSH ni autenticación desde Android.
+La configuración de GitHub Actions incluye Ubuntu con Python 3.10/3.12, suite, build y ciclo de instalar/reinstalar/desinstalar. El resultado de CI debe comprobarse en GitHub Actions para el commit publicado; no se considera aprobado solo por incluir el workflow. No se realizaron pruebas remotas de push, SSH ni autenticación desde Android.
 
 ## Límites que afectan la aceptación
 
@@ -93,8 +93,8 @@ La configuración de GitHub Actions incluye Ubuntu con Python 3.10/3.12, suite, 
 
 | Caso | Procedimiento y criterio de aceptación |
 | --- | --- |
-| Acceso y distribución | Crear repositorio privado, confirmar propietario/visibilidad, subir main/tag y observar CI sin errores |
-| Instalación limpia | En ARM64, instalar Termux desde una fuente oficial, clonar en HOME y ejecutar `bash install.sh`; `gribo-dev --version` devuelve 0.1.0 |
+| Acceso y distribución | Confirmar destino público zentaker/tuieditor, comprobar contenido en main y observar CI sin errores |
+| Instalación limpia | En ARM64, instalar Termux desde una fuente oficial, clonar tuieditor en HOME y ejecutar `bash install.sh`; `gribo-dev --version` devuelve 0.1.0 |
 | Edición real | Crear dos archivos, escribir con teclado Android, cambiar pestañas y guardar; el contenido en disco coincide |
 | Protección de buffers | Editar y solicitar cerrar/salir; cancelar conserva el texto; descartar solo actúa con confirmación |
 | Ejecución | Ejecutar un programa Python desde el panel; muestra salida y código 0; enviar entrada y cancelar un proceso largo |
@@ -108,7 +108,7 @@ Cada ensayo debe registrar modelo, Android, fuente/versión de Termux, arquitect
 ## Documentos de entrega
 
 - `README.md`: propósito, instalación, uso y limitaciones generales.
-- `PUBLICAR_GITHUB.md`: autenticación, creación privada, push y comprobación del resultado.
+- `PUBLICAR_GITHUB.md`: repositorio de destino, push y comprobación del resultado.
 - `GUIA_ANDROID.md`: instrucciones para quien instala y utiliza la TUI en el teléfono.
 - `ARCHITECTURE.md`: diseño y decisiones técnicas.
 - `VALIDATION.md`: resultados de la entrega inicial y matriz pendiente.

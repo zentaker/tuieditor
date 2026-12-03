@@ -1,6 +1,6 @@
 # GRIBO DEV
 
-Entorno de desarrollo en terminal para Android con Termux. Versión **0.1.0**, licencia MIT; el repositorio se mantiene privado durante su preparación inicial.
+Entorno de desarrollo en terminal para Android con Termux. Versión **0.1.0**, licencia MIT; repositorio de distribución: `zentaker/tuieditor`.
 
 Desarrolla desde el teléfono: abre proyectos locales, clona repositorios, edita varios archivos, guarda cambios y ejecuta herramientas de compilación o programas sin salir del entorno de terminal.
 
@@ -10,15 +10,14 @@ Usa una instalación actual de Termux y guarda el repositorio en su directorio H
 
 ```bash
 pkg update
-pkg install git gh
-gh auth login
-gh repo clone zentaker/gribo-dev
-cd gribo-dev
+pkg install git
+git clone https://github.com/zentaker/tuieditor.git
+cd tuieditor
 bash install.sh
 gribo-dev
 ```
 
-Mientras el repositorio sea privado necesitas acceso a `zentaker/gribo-dev`. También puedes usar `git clone https://github.com/zentaker/gribo-dev.git` si Git ya está autenticado, o clonar mediante SSH con una clave autorizada.
+El repositorio de distribución es público y puede clonarse sin iniciar sesión. Para trabajar con otros repositorios privados, autentica GitHub CLI o utiliza SSH con una clave autorizada.
 
 El instalador instala Python, pip, Git, GitHub CLI, tmux y OpenSSH desde `pkg` cuando está disponible. Crea un entorno virtual local, instala dependencias Python sin exigir compilación nativa y enlaza `gribo-dev` en `$PREFIX/bin` (Termux) o `~/.local/bin` (Linux). No actualiza el pip administrado por Termux. Python mínimo: 3.10.
 

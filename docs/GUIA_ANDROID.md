@@ -1,6 +1,6 @@
 # Instalar y usar GRIBO DEV en Android con Termux
 
-Esta guía está dirigida a la persona que utilizará el teléfono. Necesita acceso al repositorio `zentaker/gribo-dev` una vez que su propietario lo haya publicado. Al ser privado, su cuenta debe estar invitada y haber aceptado la invitación. El soporte físico de Android ARM64 está en fase de validación: registra y comunica cualquier error siguiendo el apartado de diagnóstico.
+Esta guía está dirigida a la persona que utilizará el teléfono. El repositorio público es `zentaker/tuieditor`; no necesitas cuenta de GitHub para descargarlo. El soporte físico de Android ARM64 está en fase de validación: registra y comunica cualquier error siguiendo el apartado de diagnóstico.
 
 ## Instalar Termux
 
@@ -16,24 +16,18 @@ pkg install git gh
 
 Acepta las confirmaciones del gestor de paquetes cuando corresponda y mantén conexión a Internet.
 
-## Autenticar y descargar el proyecto privado
-
-```bash
-gh auth login --hostname github.com --git-protocol https --web
-gh auth setup-git
-gh api user --jq .login
-```
-
-Termux mostrará un código temporal y un enlace. Abre ese enlace en el navegador del teléfono, inicia sesión con tu cuenta autorizada e introduce el código. Después vuelve a Termux. El último comando debe mostrar tu usuario de GitHub.
+## Descargar el proyecto público
 
 Guarda el código en el HOME privado de Termux. No lo instales en Descargas ni en `/sdcard`: el entorno virtual y el launcher necesitan permisos y enlaces del sistema de archivos de Termux.
 
 ```bash
 cd ~
-gh repo clone zentaker/gribo-dev
-cd gribo-dev
+git clone https://github.com/zentaker/tuieditor.git
+cd tuieditor
 bash install.sh
 ```
+
+No necesitas autenticar GitHub para este clon público. Si después vas a trabajar con repositorios privados o subir tus propios cambios, ejecuta `gh auth login` y `gh auth setup-git` con tu cuenta autorizada.
 
 El instalador obtiene Python, pip, Git, gh, tmux y OpenSSH mediante `pkg`, crea un entorno virtual e instala el comando `gribo-dev`. No cierres Termux durante la instalación. Si muestra un error, detente y conserva el mensaje; no lo sustituyas por comandos que requieran root.
 
@@ -107,7 +101,7 @@ Para autenticación, REPL, SSH y programas interactivos, pulsa `Shell`. Se abre 
 Sal de la TUI antes de actualizar. En Termux:
 
 ```bash
-cd ~/gribo-dev
+cd ~/tuieditor
 bash update.sh
 ```
 
@@ -116,7 +110,7 @@ El actualizador exige que no existan cambios locales pendientes y que la rama pu
 Para retirar la aplicación:
 
 ```bash
-cd ~/gribo-dev
+cd ~/tuieditor
 bash uninstall.sh
 ```
 
@@ -126,8 +120,8 @@ Se conservan el código, tus proyectos y la configuración. No muevas el clon in
 
 | Síntoma | Comprobación y acción |
 | --- | --- |
-| `Repository not found` | Confirma que el propietario ya creó el repositorio, que aceptaste la invitación y que `gh api user --jq .login` muestra la cuenta correcta |
-| `gribo-dev: command not found` | Comprueba que `install.sh` terminó sin errores. Desde `~/gribo-dev`, prueba `.venv/bin/gribo-dev --version`; si funciona, revisa el PATH que indicó el instalador |
+| `Repository not found` | Comprueba la URL `https://github.com/zentaker/tuieditor.git` y la conexión. Para otros repositorios privados, revisa además tu cuenta y permisos |
+| `gribo-dev: command not found` | Comprueba que `install.sh` terminó sin errores. Desde `~/tuieditor`, prueba `.venv/bin/gribo-dev --version`; si funciona, revisa el PATH que indicó el instalador |
 | Error en paquetes `pkg` | Revisa red y mirror de Termux. Conserva el error exacto antes de reintentar |
 | Error al instalar una dependencia Python | Envía nombre de paquete y error; no instales Tree-sitter para resolver la edición base ni actualices el pip de Termux indiscriminadamente |
 | Archivo rechazado | El editor acepta UTF-8, archivos regulares de hasta 2 MiB y rutas que permanezcan dentro del proyecto |
