@@ -1,0 +1,3 @@
+# Tree-sitter is intentionally optional on Android.
+textual>=1.0,<2
+rich>=13.9,<15

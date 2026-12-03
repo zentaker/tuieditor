@@ -1,0 +1,20 @@
+Screen { background: #181a1f; color: #d7dae0; }
+#navigation { height: 3; background: #23262d; }
+#navigation Button { min-width: 5; width: auto; padding: 0 1; border: none; margin-right: 1; }
+#workspace { height: 1fr; }
+#explorer { width: 27; min-width: 15; background: #202329; border-right: solid #363b46; }
+.compact #explorer { width: 20; }
+#main { width: 1fr; }
+#editors { height: 1fr; min-height: 5; }
+TextArea { height: 1fr; border: none; background: #181a1f; }
+#welcome Static { padding: 1 2; }
+#terminal { height: 35%; min-height: 5; max-height: 18; border-top: solid #454c5b; }
+#output { height: 1fr; background: #15171c; }
+#command { height: 3; border: tall #363b46; }
+#status { height: 1; background: #234e70; color: #ffffff; }
+Footer { height: 1; }
+Prompt, Confirm { align: center middle; background: #000000 65%; }
+#dialog { width: 70; max-width: 95%; height: auto; padding: 1 2; background: #23262d; border: round #77a9d5; }
+#dialog Label { width: 1fr; height: auto; margin-bottom: 1; }
+#dialog Horizontal { height: 3; }
+#dialog Button { margin-right: 1; min-width: 10; }
