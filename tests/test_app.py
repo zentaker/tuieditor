@@ -8,6 +8,14 @@ from gribo_dev.config import Settings
 from gribo_dev.dialogs import Confirm
 
 
+async def test_late_tab_event_after_screen_unmounted(tmp_path):
+    app = GriboApp(tmp_path, Settings(tmp_path / "config.db"))
+    async with app.run_test() as pilot:
+        await pilot.pause()
+    # Events already queued by a removed tab must not query destroyed widgets.
+    app.on_tabbed_content_tab_activated(None)
+
+
 @pytest.mark.parametrize("size", [(40, 24), (80, 24), (120, 40)])
 async def test_edit_tabs_save_panels_palette_and_command(tmp_path, size):
     path = tmp_path / "hello.py"

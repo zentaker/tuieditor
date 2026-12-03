@@ -40,7 +40,7 @@ mkdir -p ~/projects/demo-gribo
 gribo-dev ~/projects/demo-gribo
 ```
 
-La versión esperada es `0.1.0`. El diagnóstico informa de arquitectura, Python, SQLite y herramientas. Es normal que `tree_sitter_optional` sea `false`: no es necesario para editar en esta versión. La arquitectura ARM64 suele identificarse como `aarch64`.
+La versión esperada es `0.1.1`. El diagnóstico informa de arquitectura, Python, SQLite y herramientas. Es normal que `tree_sitter_optional` sea `false`: no es necesario para editar en esta versión. La arquitectura ARM64 suele identificarse como `aarch64`.
 
 Para abrir la aplicación en otra ocasión, escribe `gribo-dev`. Para escoger una carpeta concreta, escribe `gribo-dev ~/projects/demo-gribo`.
 

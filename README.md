@@ -1,6 +1,6 @@
 # GRIBO DEV
 
-Entorno de desarrollo en terminal para Android con Termux. Versión **0.1.0**, licencia MIT; repositorio de distribución: `zentaker/tuieditor`.
+Entorno de desarrollo en terminal para Android con Termux. Versión **0.1.1**, licencia MIT; repositorio de distribución: `zentaker/tuieditor`.
 
 Desarrolla desde el teléfono: abre proyectos locales, clona repositorios, edita varios archivos, guarda cambios y ejecuta herramientas de compilación o programas sin salir del entorno de terminal.
 
@@ -80,7 +80,7 @@ python -m pytest -q
 python -m build
 ```
 
-Textual 1.x es la línea admitida y comprobada para esta versión; una actualización mayor requiere pruebas de migración. Rich renderiza la salida como texto literal. Tree-sitter no forma parte de la instalación base: el editor funciona con números de línea y edición de texto aunque no haya bibliotecas nativas. El extra `syntax` queda disponible para desarrollo futuro; 0.1.0 no activa resaltado de sintaxis.
+Textual 1.x es la línea admitida y comprobada para esta versión; una actualización mayor requiere pruebas de migración. Rich renderiza la salida como texto literal. Tree-sitter no forma parte de la instalación base: el editor funciona con números de línea y edición de texto aunque no haya bibliotecas nativas. El extra `syntax` queda disponible para desarrollo futuro; 0.1.1 no activa resaltado de sintaxis.
 
 Consulta el [informe para el analista](docs/INFORME_ANALISTA.md), la [guía para publicar en GitHub](docs/PUBLICAR_GITHUB.md), la [guía paso a paso para Android](docs/GUIA_ANDROID.md), [arquitectura](docs/ARCHITECTURE.md), [validación y límites](docs/VALIDATION.md), [guía Termux](docs/TERMUX.md), [contribuciones](CONTRIBUTING.md) y [cambios](CHANGELOG.md).
 

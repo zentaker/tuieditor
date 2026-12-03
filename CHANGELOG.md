@@ -2,6 +2,17 @@
 
 Este proyecto utiliza versionado semántico (SemVer).
 
+## [0.1.1] - 2026-12-03
+
+### Corregido
+
+- Evitar que eventos tardíos de pestañas consulten widgets ya desmontados al cerrar la TUI.
+- Comprobar por separado la sintaxis de todos los scripts Bash en CI.
+
+### Documentación
+
+- Distribución desde `zentaker/tuieditor` y guías de instalación pública en Termux.
+
 ## [0.1.0] - 2026-12-02
 
 ### Añadido

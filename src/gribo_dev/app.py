@@ -14,6 +14,7 @@ from textual.containers import Horizontal, Vertical, HorizontalScroll
 from textual.widgets import Button, DirectoryTree, Footer, Input, RichLog, Static, TabbedContent, TabPane, TextArea
 
 from .config import Settings
+from . import __version__
 from .dialogs import Confirm, Prompt
 from .files import Document, project_path
 from .process import Runner
@@ -65,7 +66,7 @@ class GriboApp(App):
             with Vertical(id="main"):
                 with TabbedContent(id="editors"):
                     with TabPane("Inicio", id="welcome"):
-                        yield Static("GRIBO DEV 0.1.0\n\nAbre un archivo o crea uno nuevo.\n"
+                        yield Static(f"GRIBO DEV {__version__}\n\nAbre un archivo o crea uno nuevo.\n"
                                      "Ctrl+P: paleta · Ctrl+S: guardar\n"
                                      "Ctrl+B: archivos · Ctrl+J: terminal\n\n"
                                      "Los comandos se ejecutan solo al solicitarlos.\n"
@@ -117,6 +118,9 @@ class GriboApp(App):
                    for key, doc in self.documents.items())
 
     def update_status(self):
+        # Tab activation can remain queued while the screen is being unmounted.
+        if not self.query("#editors") or not self.query("#status"):
+            return
         active = self.active_editor()
         label = str(self.root)
         if active:
